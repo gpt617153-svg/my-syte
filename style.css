@@ -1,0 +1,163 @@
+/* Базовые стили и переменные */
+:root {
+    --bg-main: #f4f4f5;
+    --bg-card: #ffffff;
+    --border-color: #e4e4e7;
+    --text-main: #18181b;
+    --text-muted: #71717a;
+    --accent: linear-gradient(135deg, #4f46e5, #d946ef);
+}
+
+html.dark {
+    --bg-main: #09090b;
+    --bg-card: #18181b;
+    --border-color: #27272a;
+    --text-main: #f4f4f5;
+    --text-muted: #a1a1aa;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', system-ui, sans-serif;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    padding-bottom: 50px;
+}
+
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Шапка сайта */
+header {
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+.header-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+.logo {
+    font-weight: 800;
+    font-size: 20px;
+    background: var(--accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.controls { display: flex; gap: 15px; align-items: center; }
+
+/* Кнопки переключения */
+.lang-switcher, #theme-toggle, .preview-actions button {
+    background: var(--bg-main);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+.lang-switcher button { border: none; background: transparent; cursor: pointer; color: var(--text-muted); }
+.lang-switcher button.active { background: var(--bg-card); color: #4f46e5; font-weight: bold; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+
+/* Герой секция */
+.hero { text-align: center; padding: 40px 0; max-width: 700px; margin: 0 auto; }
+.hero h1 { font-size: 42px; font-weight: 900; tracking: -1px; margin-bottom: 15px; }
+.hero p { color: var(--text-muted); font-size: 16px; }
+
+/* Рабочая область */
+.workspace { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 20px; }
+@media (max-width: 1024px) { .workspace { grid-template-columns: 1fr; } }
+
+.card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 25px; border-radius: 16px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05); }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+@media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+
+/* Инпуты */
+.input-group { display: flex; margin-bottom: 15px; flex-direction: column; gap: 5px; }
+.input-group label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+.input-group input, .input-group textarea {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-main);
+    border: 1px solid transparent;
+    color: var(--text-main);
+    font-size: 14px;
+}
+.input-group input:focus, .input-group textarea:focus { outline: none; border-color: #4f46e5; }
+.input-group input[type="file"] { padding: 8px; background: transparent; cursor: pointer; }
+
+#submit-btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+#submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* Дизайн Портфолио / Резюме */
+.preview-section { display: flex; flex-direction: column; gap: 15px; }
+.preview-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+.portfolio-card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 40px; border-radius: 16px; min-height: 500px; }
+.placeholder-text { color: var(--text-muted); text-align: center; margin-top: 200px; font-size: 14px; }
+
+/* Элементы итогового резюме */
+.cv-header { border-bottom: 2px solid var(--border-color); padding-bottom: 20px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.cv-name { font-size: 28px; font-weight: 800; background: var(--accent); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.cv-title { font-size: 18px; color: var(--text-muted); font-weight: 500; margin-top: 4px; }
+.cv-contacts { font-size: 13px; color: var(--text-muted); text-align: left; line-height: 1.5; margin-top: 8px; }
+
+/* Фото профиля */
+.cv-avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #4f46e5;
+    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.2);
+    flex-shrink: 0;
+}
+
+.cv-section { margin-bottom: 25px; }
+.cv-section h3 { font-size: 16px; text-transform: uppercase; letter-spacing: 1px; color: #4f46e5; margin-bottom: 10px; border-left: 3px solid #4f46e5; padding-left: 10px; }
+.cv-section p { font-size: 14px; line-height: 1.6; white-space: pre-line; }
+
+/* Теги навыков */
+.skills-container { display: flex; flex-wrap: wrap; gap: 8px; }
+.skill-badge { background: rgba(79, 70, 229, 0.1); color: #4f46e5; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 500; border: 1px solid rgba(79, 70, 229, 0.2); }
+
+@media (max-width: 640px) {
+    .cv-header { flex-direction: column-reverse; align-items: flex-start; gap: 15px; }
+    .cv-avatar { width: 80px; height: 80px; }
+}
+
+/* Стили для идеальной печати в PDF */
+@media print {
+    .no-print { display: none !important; }
+    body { background: white; color: black; padding-bottom: 0; }
+    .portfolio-card { border: none; padding: 0; box-shadow: none; }
+    .cv-name { -webkit-text-fill-color: black !important; color: black; }
+    .skill-badge { border: 1px solid #4f46e5 !important; background: transparent !important; color: #4f46e5 !important; print-color-adjust: exact; }
+}

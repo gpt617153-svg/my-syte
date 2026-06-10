@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Portfolio & CV Builder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="no-print">
+        <div class="header-container">
+            <div class="logo">AI.CV PRO</div>
+            <div class="controls">
+                <div class="lang-switcher">
+                    <button id="btn-ru" class="active">RU</button>
+                    <button id="btn-kz">KZ</button>
+                </div>
+                <button id="theme-toggle">🌙 Dark</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero no-print">
+            <h1 id="hero-title">Создай профессиональное резюме и портфолио за минуты</h1>
+            <p id="hero-subtitle">Искусственный интеллект оптимизирует ваш опыт, исправит ошибки и создаст потрясающее онлайн-портфолио.</p>
+        </section>
+
+        <div class="workspace">
+            <section class="form-section card no-print">
+                <h2 id="form-title">Заполнение данных</h2>
+                <form id="resume-form" onsubmit="event.preventDefault();">
+                    <div class="grid-2">
+                        <div class="input-group">
+                            <label id="label-photo">Фото профиля (JPG/PNG, до 1MB)</label>
+                            <input type="file" id="photo-input" accept="image/*">
+                        </div>
+
+                        <div class="input-group">
+                            <label data-key="labels.fullName">Имя и Фамилия</label>
+                            <input type="text" name="fullName" placeholder="Иван Иванов">
+                        </div>
+                        <div class="input-group">
+                            <label data-key="labels.profession">Профессия / Должность</label>
+                            <input type="text" name="profession" placeholder="Frontend Developer">
+                        </div>
+                        <div class="input-group">
+                            <label data-key="labels.city">Город</label>
+                            <input type="text" name="city">
+                        </div>
+                        <div class="input-group">
+                            <label data-key="labels.phone">Телефон</label>
+                            <input type="text" name="phone">
+                        </div>
+                        <div class="input-group">
+                            <label data-key="labels.email">Email</label>
+                            <input type="email" name="email">
+                        </div>
+                        <div class="input-group">
+                            <label data-key="labels.languages">Владение языками</label>
+                            <input type="text" name="languages">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label data-key="labels.skills">Навыки (через запятую)</label>
+                        <textarea name="skills" rows="2" placeholder="React, TypeScript, CSS"></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label data-key="labels.education">Образование</label>
+                        <textarea name="education" rows="2"></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label data-key="labels.experience">Опыт работы</label>
+                        <textarea name="experience" rows="4"></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label data-key="labels.projects">Проекты</label>
+                        <textarea name="projects" rows="2"></textarea>
+                    </div>
+
+                    <button type="button" id="submit-btn">Сгенерировать с ИИ ✨</button>
+                </form>
+            </section>
+
+            <section class="preview-section">
+                <div class="preview-actions no-print" id="actions-bar" style="display: none;">
+                    <button id="btn-pdf">📄 Скачать PDF</button>
+                    <button id="btn-share">🔗 Поделиться</button>
+                </div>
+
+                <div id="portfolio-output" class="portfolio-card">
+                    <div class="placeholder-text">Заполните форму и нажмите генерацию для создания ИИ-портфолио</div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
